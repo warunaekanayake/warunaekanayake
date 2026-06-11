@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | Waruna & Kaushani</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fcfbfa;
+            color: #333333;
+        }
+        .font-serif-title {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .font-cursive {
+            font-family: 'Great Vibes', cursive;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .gold-text {
+            color: #c5a880;
+        }
+        .gold-bg {
+            background-color: #c5a880;
+        }
+        .gold-border {
+            border-color: #c5a880;
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 8s linear infinite;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- MULTI-FALLBACK AUDIO PLAYER SYSTEM -->
+    <audio id="weddingPlayer" loop preload="auto">
+        <!-- Try with standard mp3 extension -->
+        <source src="leberch-invitation-wedding-375839.mp3" type="audio/mpeg">
+        <!-- Try variant with original copy tag -->
+        <source src="leberch-invitation-wedding-375839 (1).mp3" type="audio/mpeg">
+        <!-- Try variant strictly extensionless -->
+        <source src="leberch-invitation-wedding-375839" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- FLOATING MUSIC CONTROLLER BUTTON -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="musicToggleButton" class="w-12 h-12 bg-white/90 border border-stone-200 text-[#c5a880] rounded-full flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-transform duration-200 focus:outline-none">
+            <i id="musicIcon" class="fa-solid fa-compact-disc text-xl"></i>
+        </button>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero-bg h-screen w-full flex flex-col justify-between items-center text-center p-6 text-white relative">
+        <div class="mt-12 tracking-[0.2em] text-xs uppercase font-medium">The Wedding Invitation</div>
+        
+        <div class="my-auto space-y-4">
+            <h1 class="font-cursive text-7xl md:text-9xl gold-text animate-fade-in">Waruna & Kaushani</h1>
+            <p class="font-serif-title tracking-widest text-lg md:text-2xl italic font-light">Are getting married</p>
+            <div class="w-16 h-[1px] bg-white mx-auto opacity-50 my-4"></div>
+            <p class="tracking-[0.15em] text-sm md:text-base">DECEMBER 06, 2026 • PABAWEE REGENCY, BELUMMAHARA, MUDUNGODA</p>
+        </div>
+
+        <div class="mb-8 animate-bounce flex flex-col items-center cursor-pointer" onclick="document.getElementById('details').scrollIntoView({behavior: 'smooth'});">
+            <span class="text-xs uppercase tracking-widest mb-2 opacity-80">Scroll Down</span>
+            <i class="fa-solid fa-chevron-down text-lg opacity-80"></i>
+        </div>
+    </section>
+
+    <!-- HOSTS & WELCOME SECTION -->
+    <section id="details" class="py-20 px-4 max-w-3xl mx-auto text-center space-y-8">
+        <div class="space-y-2">
+            <span class="gold-text font-cursive text-4xl">Welcome to our Big Day</span>
+            <h2 class="font-serif-title text-3xl md:text-4xl uppercase tracking-wider text-stone-800">With Blessings of Our Parents</h2>
+            <div class="w-24 h-[1px] gold-bg mx-auto my-4"></div>
+        </div>
+
+        <div class="p-8 md:p-12 border border-stone-100 rounded-xl bg-white shadow-sm space-y-6 max-w-2xl mx-auto">
+            <div class="space-y-2 text-stone-700">
+                <p class="font-serif-title text-xl font-medium tracking-wide">Mr. & Mrs. Bandula Ekanayake</p>
+                <p class="text-xs text-stone-400 uppercase tracking-widest">&</p>
+                <p class="font-serif-title text-xl font-medium tracking-wide">Mr. & Mrs. Nishantha Wanniarachchi</p>
+            </div>
+            
+            <div class="py-2 text-stone-500 font-serif-title italic text-sm max-w-md mx-auto leading-relaxed">
+                Request the pleasure of your company to celebrate the wedding of their children
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-2 md:gap-4 font-serif-title text-2xl md:text-3xl font-semibold text-stone-800">
+                <span>Waruna Ekanayake</span>
+                <span class="font-cursive text-2xl gold-text font-normal">&</span>
+                <span>Kaushani Wanniarachchi</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- COUNTDOWN TIMER SECTION -->
+    <section class="bg-stone-900 text-white py-16 px-4 text-center">
+        <h3 class="font-serif-title tracking-widest text-xl uppercase opacity-80 mb-8">Counting Down to Forever</h3>
+        <div class="flex justify-center items-center gap-4 md:gap-8 max-w-xl mx-auto">
+            <div class="flex flex-col items-center bg-stone-800/50 border border-stone-700/50 w-20 h-24 md:w-28 md:h-28 justify-center rounded-lg">
+                <span id="days" class="font-serif-title text-3xl md:text-4xl font-bold gold-text">00</span>
+                <span class="text-[10px] md:text-xs uppercase tracking-widest opacity-60 mt-1">Days</span>
+            </div>
+            <div class="flex flex-col items-center bg-stone-800/50 border border-stone-700/50 w-20 h-24 md:w-28 md:h-28 justify-center rounded-lg">
+                <span id="hours" class="font-serif-title text-3xl md:text-4xl font-bold gold-text">00</span>
+                <span class="text-[10px] md:text-xs uppercase tracking-widest opacity-60 mt-1">Hours</span>
+            </div>
+            <div class="flex flex-col items-center bg-stone-800/50 border border-stone-700/50 w-20 h-24 md:w-28 md:h-28 justify-center rounded-lg">
+                <span id="minutes" class="font-serif-title text-3xl md:text-4xl font-bold gold-text">00</span>
+                <span class="text-[10px] md:text-xs uppercase tracking-widest opacity-60 mt-1">Mins</span>
+            </div>
+            <div class="flex flex-col items-center bg-stone-800/50 border border-stone-700/50 w-20 h-24 md:w-28 md:h-28 justify-center rounded-lg">
+                <span id="seconds" class="font-serif-title text-3xl md:text-4xl font-bold gold-text">00</span>
+                <span class="text-[10px] md:text-xs uppercase tracking-widest opacity-60 mt-1">Secs</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVENT DETAILS & TIMELINE -->
+    <section class="py-20 px-4 max-w-5xl mx-auto">
+        <div class="text-center mb-16 space-y-2">
+            <span class="gold-text font-cursive text-4xl">The Celebration</span>
+            <h2 class="font-serif-title text-3xl md:text-4xl uppercase tracking-wider text-stone-800">When & Where</h2>
+            <div class="w-16 h-[1px] gold-bg mx-auto my-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <!-- Left: Card Info -->
+            <div class="lg:col-span-5 space-y-6 bg-white p-8 border border-stone-200/60 rounded-xl shadow-sm">
+                <div class="space-y-1">
+                    <i class="fa-regular fa-calendar-days text-2xl gold-text mb-2"></i>
+                    <h4 class="font-serif-title text-xl uppercase tracking-wider font-semibold text-stone-800">Date & Time</h4>
+                    <p class="text-stone-600 text-sm font-light">Sunday, December 6, 2026</p>
+                    <p class="text-stone-600 text-sm font-light">From 10:30 AM Onwards</p>
+                </div>
+                
+                <hr class="border-stone-100">
+
+                <div class="space-y-1">
+                    <i class="fa-solid fa-hotel text-2xl gold-text mb-2"></i>
+                    <h4 class="font-serif-title text-xl uppercase tracking-wider font-semibold text-stone-800">Venue</h4>
+                    <p class="text-stone-900 font-medium text-base">Pabavee Regency</p>
+                    <p class="text-stone-600 text-sm font-light leading-relaxed">
+                        No 150 Belummahara,<br>Mudungoda, Gampaha, Sri Lanka.
+                    </p>
+                </div>
+
+                <div class="pt-4">
+                    <a href="https://maps.google.com/?q=Pabavee+Regency+Belummahara+Mudungoda+Gampaha" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 bg-stone-900 text-white rounded-full text-xs uppercase tracking-wider font-medium hover:bg-stone-800 transition duration-300 w-full justify-center">
+                        <i class="fa-solid fa-map-location-dot"></i> Open in Google Maps
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Interactive Map Embed -->
+            <div class="lg:col-span-7 h-80 lg:h-full min-h-[350px] w-full rounded-xl overflow-hidden shadow-inner border border-stone-200 relative">
+                <iframe 
+                    class="w-full h-full absolute inset-0"
+                    src="https://maps.google.com/maps?q=Pabavee%20Regency,%20Belummahara,%20Mudungoda,%20Gampaha&t=&z=15&ie=UTF-8&iwloc=&output=embed" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADVANCED RSVP FORM SECTION -->
+    <section id="rsvp" class="bg-stone-100 py-20 px-4">
+        <div class="max-w-2xl mx-auto bg-white p-8 md:p-12 rounded-2xl shadow-md border border-stone-200/50">
+            <div class="text-center mb-10 space-y-2">
+                <span class="gold-text font-cursive text-4xl">RSVP</span>
+                <h2 class="font-serif-title text-3xl uppercase tracking-wider text-stone-800">Kindly Respond</h2>
+                <p class="text-xs text-stone-400 font-light tracking-wide uppercase">Please let us know by November 15, 2026</p>
+                <div class="w-12 h-[1px] gold-bg mx-auto mt-4"></div>
+            </div>
+
+            <!-- Modern Form layout -->
+            <form id="weddingRsvpForm" class="space-y-6">
+                <div>
+                    <label class="block text-xs uppercase tracking-widest font-medium text-stone-600 mb-2">Your Full Name</label>
+                    <input type="text" required name="guest_name" class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-lg text-stone-800 text-sm focus:outline-none focus:border-[#c5a880] transition" placeholder="e.g., John Doe">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-medium text-stone-600 mb-2">Phone Number</label>
+                        <input type="tel" required name="guest_phone" class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-lg text-stone-800 text-sm focus:outline-none focus:border-[#c5a880] transition" placeholder="e.g., +94 7X XXX XXXX">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-medium text-stone-600 mb-2">Will you attend?</label>
+                        <select required name="attendance" id="attendanceSelect" class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-lg text-stone-800 text-sm focus:outline-none focus:border-[#c5a880] transition">
+                            <option value="yes">Joyfully Accept</option>
+                            <option value="no">Regretfully Decline</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Dynamic elements based on choice -->
+                <div id="attendingDetails" class="space-y-6 transition-all duration-300">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-medium text-stone-600 mb-2">Number of Guests (Including you)</label>
+                        <select name="guest_count" class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-lg text-stone-800 text-sm focus:outline-none focus:border-[#c5a880] transition">
+                            <option value="1">1 Person</option>
+                            <option value="2">2 Persons</option>
+                            <option value="3">3 Persons</option>
+                            <option value="4">4 Persons</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-medium text-stone-600 mb-2">Dietary Restrictions / Notes (Optional)</label>
+                        <textarea name="dietary" rows="3" class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-lg text-stone-800 text-sm focus:outline-none focus:border-[#c5a880] transition resize-none" placeholder="e.g., Vegetarian, No Seafood, Allergies, etc."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-4 gold-bg hover:bg-[#b5966d] text-white uppercase tracking-widest text-xs font-semibold rounded-lg shadow-sm transition-colors duration-300 mt-4">
+                    Send Response
+                </button>
+            </form>
+
+            <!-- Success Alert State -->
+            <div id="formSuccessMessage" class="hidden text-center py-8 space-y-3">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h4 class="font-serif-title text-2xl text-stone-800">Thank You!</h4>
+                <p class="text-stone-600 text-sm max-w-sm mx-auto">Your RSVP response has been successfully sent. We look forward to celebrating with you!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-900 text-stone-400 text-center py-12 border-t border-stone-800 text-xs tracking-widest space-y-2">
+        <p class="font-cursive text-3xl gold-text tracking-normal mb-2">Waruna & Kaushani</p>
+        <p class="uppercase font-light opacity-60">Waruna & Kaushani Invitation</p>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        // 1. COUNTDOWN TIMER CALCULATOR (Updated to Dec 6, 2026)
+        const targetWeddingDate = new Date("December 6, 2026 10:30:00").getTime();
+
+        const countdownInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetWeddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+            }
+        }, 1000);
+
+        // 2. DYNAMIC RSVP FORM ELEMENT TOGGLE
+        const attendanceSelect = document.getElementById("attendanceSelect");
+        const attendingDetails = document.getElementById("attendingDetails");
+
+        attendanceSelect.addEventListener("change", function() {
+            if (this.value === "no") {
+                attendingDetails.classList.add("hidden");
+            } else {
+                attendingDetails.classList.remove("hidden");
+            }
+        });
+
+        // 3. RSVP FORM HANDLING
+        document.getElementById("weddingRsvpForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            this.classList.add("hidden");
+            document.getElementById("formSuccessMessage").classList.remove("hidden");
+        });
+
+        // 4. MUSIC PLAYER SYSTEM WITH USER GESTURE UNLOCK
+        const audio = document.getElementById("weddingPlayer");
+        const musicBtn = document.getElementById("musicToggleButton");
+        const musicIcon = document.getElementById("musicIcon");
+
+        function playWeddingMusic() {
+            audio.play().then(() => {
+                musicIcon.classList.add("animate-spin-slow");
+                // Remove universal click/scroll listeners once successfully running
+                window.removeEventListener('click', playWeddingMusic);
+                window.removeEventListener('scroll', playWeddingMusic);
+                window.removeEventListener('touchstart', playWeddingMusic);
+            }).catch((error) => {
+                console.log("Audio waiting for explicit user initialization layer.");
+            });
+        }
+
+        // Auto-unlock music triggers when users click, touch, or scroll anywhere on page
+        window.addEventListener('click', playWeddingMusic);
+        window.addEventListener('scroll', playWeddingMusic, {passive: true});
+        window.addEventListener('touchstart', playWeddingMusic, {passive: true});
+
+        // Direct manual button configurations
+        musicBtn.addEventListener('click', function(e) {
+            e.stopPropagation(); 
+            if (audio.paused) {
+                audio.play().then(() => {
+                    musicIcon.classList.add("animate-spin-slow");
+                });
+            } else {
+                audio.pause();
+                musicIcon.classList.remove("animate-spin-slow");
+            }
+        });
+    </script>
+</body>
+</html>
